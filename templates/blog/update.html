@@ -8,13 +8,23 @@
   <form method="post">
     <label for="title">Title</label>
     <input name="title" id="title"
-      value="{{ request.form['title'] or post['title'] }}" required>
+           value="{{ request.form.get('title', post['title']) }}" required>
+
+    <label for="tags">Tags</label>
+    <input name="tags" id="tags"
+           value="{{ request.form.get('tags', post['tags']) }}"
+           placeholder="python, flask">
+
     <label for="body">Body</label>
-    <textarea name="body" id="body">{{ request.form['body'] or post['body'] }}</textarea>
+    <textarea name="body" id="body">{{ request.form.get('body', post['body']) }}</textarea>
+
     <input type="submit" value="Save">
   </form>
+
   <hr>
+
   <form action="{{ url_for('blog.delete', id=post['id']) }}" method="post">
-    <input class="danger" type="submit" value="Delete" onclick="return confirm('Are you sure?');">
+    <input class="danger" type="submit" value="Delete"
+           onclick="return confirm('Are you sure?');">
   </form>
 {% endblock %}

@@ -35,3 +35,24 @@ input[type=submit] { align-self: start; min-width: 10em; }
   color: slategray;
   font-size: 0.9em;
 }
+
+.search-form { flex-direction: row !important; gap: 0.5rem; align-items: center; }
+.search-form input, .search-form select { margin-bottom: 0 !important; }
+.tags { margin-top: 0.4rem; }
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  margin-right: 0.25rem;
+  border-radius: 0.75rem;
+  background: #e7f2fa;
+  color: #377ba8;
+  font-size: 0.85em;
+}
+.post-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.post-actions form { margin: 0; }
+.post-actions button { min-width: 6em; }

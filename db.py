@@ -40,7 +40,34 @@ sqlite3.register_converter(
     "timestamp", lambda v: datetime.fromisoformat(v.decode())
 )
 
+def migrate_db():
+    """Add the new lesson fields without deleting existing data."""
+    db = get_db()
+    columns = {row['name'] for row in db.execute('PRAGMA table_info(post)').fetchall()}
+    if 'tags' not in columns:
+        db.execute("ALTER TABLE post ADD COLUMN tags TEXT NOT NULL DEFAULT ''")
+
+    db.execute('''
+        CREATE TABLE IF NOT EXISTS likes (
+            post_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            PRIMARY KEY (post_id, user_id),
+            FOREIGN KEY (post_id) REFERENCES post (id) ON DELETE CASCADE,
+            FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
+        )
+    ''')
+    db.commit()
+
+
+@click.command('migrate-db')
+def migrate_db_command():
+    """Add the new lesson fields without deleting existing data."""
+    migrate_db()
+    click.echo('Database migrated.')
+
+
 def init_app(app):
     app.teardown_appcontext(close_db)
     app.cli.add_command(init_db_command)
+    app.cli.add_command(migrate_db_command)
 
