@@ -24,3 +24,14 @@ nav ul li a, nav ul li span, header .action { display: block; padding: 0.5rem; }
 .content textarea { min-height: 12em; resize: vertical; }
 input.danger { color: #cc2f2e; }
 input[type=submit] { align-self: start; min-width: 10em; }
+.flash.error {
+  background: #f8d7da;
+  border-color: #cc2f2e;
+  color: #842029;
+}
+
+.post-count {
+  padding: 0.5rem;
+  color: slategray;
+  font-size: 0.9em;
+}
