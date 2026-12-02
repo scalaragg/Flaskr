@@ -56,3 +56,40 @@ input[type=submit] { align-self: start; min-width: 10em; }
 }
 .post-actions form { margin: 0; }
 .post-actions button { min-width: 6em; }
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1em;
+}
+
+.tag-option {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  background: #e7f2fa;
+  border: 1px solid #b8d7e8;
+  border-radius: 0.75rem;
+  font-weight: normal !important;
+  margin: 0 !important;
+}
+
+.tag-option input {
+  margin: 0 !important;
+}
+
+.tags {
+  margin-top: 0.4rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  margin-right: 0.25rem;
+  border-radius: 0.75rem;
+  background: #e7f2fa;
+  color: #377ba8;
+  font-size: 0.85em;
+}

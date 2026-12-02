@@ -1,4 +1,6 @@
+DROP TABLE IF EXISTS post_tags;
 DROP TABLE IF EXISTS likes;
+DROP TABLE IF EXISTS tags;
 DROP TABLE IF EXISTS post;
 DROP TABLE IF EXISTS user;
 
@@ -14,8 +16,20 @@ CREATE TABLE post (
   created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   title TEXT NOT NULL,
   body TEXT NOT NULL,
-  tags TEXT NOT NULL DEFAULT '',
   FOREIGN KEY (author_id) REFERENCES user (id)
+);
+
+CREATE TABLE tags (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE post_tags (
+  post_id INTEGER NOT NULL,
+  tag_id INTEGER NOT NULL,
+  PRIMARY KEY (post_id, tag_id),
+  FOREIGN KEY (post_id) REFERENCES post (id) ON DELETE CASCADE,
+  FOREIGN KEY (tag_id) REFERENCES tags (id) ON DELETE CASCADE
 );
 
 CREATE TABLE likes (
@@ -25,3 +39,10 @@ CREATE TABLE likes (
   FOREIGN KEY (post_id) REFERENCES post (id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE
 );
+
+INSERT INTO tags (name) VALUES
+  ('python'),
+  ('flask'),
+  ('sqlite'),
+  ('web'),
+  ('backend');

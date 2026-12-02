@@ -27,9 +27,10 @@
             by <a href="{{ url_for('blog.user', id=post['author_id']) }}">{{ post['username'] }}</a>
             on {{ post['created'].strftime('%Y-%m-%d') }}
           </div>
-          {% if post['tags'] %}
+
+          {% if post['tag_names'] %}
             <div class="tags">
-              {% for tag in post['tags'].split(',') %}
+              {% for tag in post['tag_names'].split(',') %}
                 <span class="tag">{{ tag.strip() }}</span>
               {% endfor %}
             </div>

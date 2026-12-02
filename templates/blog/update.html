@@ -10,10 +10,16 @@
     <input name="title" id="title"
            value="{{ request.form.get('title', post['title']) }}" required>
 
-    <label for="tags">Tags</label>
-    <input name="tags" id="tags"
-           value="{{ request.form.get('tags', post['tags']) }}"
-           placeholder="python, flask">
+    <label>Tags</label>
+    <div class="tag-picker">
+      {% for tag in tags %}
+        <label class="tag-option">
+          <input type="checkbox" name="tags" value="{{ tag['id'] }}"
+                 {% if tag['id'] in selected_tags %}checked{% endif %}>
+          {{ tag['name'] }}
+        </label>
+      {% endfor %}
+    </div>
 
     <label for="body">Body</label>
     <textarea name="body" id="body">{{ request.form.get('body', post['body']) }}</textarea>

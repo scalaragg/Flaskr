@@ -7,14 +7,21 @@
 {% block content %}
   <form method="post">
     <label for="title">Title</label>
-    <input name="title" id="title" value="{{ request.form['title'] }}" required>
+    <input name="title" id="title" value="{{ request.form.get('title', '') }}" required>
 
-    <label for="tags">Tags</label>
-    <input name="tags" id="tags" value="{{ request.form.get('tags', '') }}"
-           placeholder="python, flask">
+    <label>Tags</label>
+    <div class="tag-picker">
+      {% for tag in tags %}
+        <label class="tag-option">
+          <input type="checkbox" name="tags" value="{{ tag['id'] }}"
+                 {% if tag['id'] in selected_tags %}checked{% endif %}>
+          {{ tag['name'] }}
+        </label>
+      {% endfor %}
+    </div>
 
     <label for="body">Body</label>
-    <textarea name="body" id="body">{{ request.form['body'] }}</textarea>
+    <textarea name="body" id="body">{{ request.form.get('body', '') }}</textarea>
 
     <input type="submit" value="Save">
   </form>

@@ -13,21 +13,25 @@
         <div>
           <h1>{{ post['title'] }}</h1>
           <div class="about">{{ post['created'].strftime('%Y-%m-%d') }}</div>
-          {% if post['tags'] %}
+
+          {% if post['tag_names'] %}
             <div class="tags">
-              {% for tag in post['tags'].split(',') %}
+              {% for tag in post['tag_names'].split(',') %}
                 <span class="tag">{{ tag.strip() }}</span>
               {% endfor %}
             </div>
           {% endif %}
         </div>
+
         {% if g.user and g.user['id'] == post['author_id'] %}
           <a class="action" href="{{ url_for('blog.update', id=post['id']) }}">Edit</a>
         {% endif %}
       </header>
+
       <p class="body">{{ post['body'] }}</p>
       <div class="post-actions">Likes: {{ post['like_count'] }}</div>
     </article>
+
     {% if not loop.last %}<hr>{% endif %}
   {% else %}
     <p>This user has no posts.</p>
